@@ -11,21 +11,9 @@ I built a local Docker lab to study ClickHouse from the inside out. In this post
 
 Before talking about storage, let me show where I'm running everything. The lab is a single `docker-compose.yml` with up to 14 containers: replicated ClickHouse (3 nodes), ClickHouse Keeper (3 Raft quorum nodes), an OpenTelemetry pipeline in two roles (agent → gateway → ClickHouse), Grafana for exploring the data, and MinIO as a local S3 substitute for studying tiered storage.
 
-```
-telemetrygen ──OTLP──▶ otel-agent ──OTLP──▶ otel-gateway ──INSERT──▶ ClickHouse (replica 1)
-                        enriches,            large batches,            ▲
-                        2s batches           ONLY writer          Grafana queries
-                                                                      │
-                                                              clickhouse-2, clickhouse-3
-                                                              (replicated tables only)
-                                                                      │
-                                                              keeper-1, keeper-2, keeper-3
-                                                              (Raft quorum, metadata only)
-                                                                      │
-                                                              MinIO (cold tier, S3 API)
-```
+![ClickHouse Lab architecture — 14 containers orchestrated by docker-compose](/assets/clickhouse-lab-architecture.svg)
 
-Telemetry reaches ClickHouse through one path only: the gateway. Only `repl.*` tables (ReplicatedMergeTree) exist on all three replicas; `lab.*` and `otel.*` live only on replica 1. The keepers store metadata, not data. Old partitions sink to MinIO via TTL.
+Telemetry reaches ClickHouse through one path only: the gateway. Only `repl.*` tables (ReplicatedMergeTree) exist on all three replicas; `lab.*` and `otel.*` live only on replica 1. The keepers store metadata, not data. Old partitions sink to MinIO via TTL. The dashed boxes are Compose profiles — they only come up with `--profile`.
 
 ---
 
