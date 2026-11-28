@@ -1,20 +1,20 @@
-# ---- Edite aqui ----
-title: codice
+﻿# ---- Edite aqui ----
+title: Praxis Labs
 description: Escritos sobre software, ideias e o que mais aparecer.
 author: Jonathan
 author_url: https://github.com/jonathanmorais
 lang: pt-BR
 
-# Se o repositório se chamar jonathanmorais.github.io, deixe baseurl vazio.
+# Se o repositÃ³rio se chamar jonathanmorais.github.io, deixe baseurl vazio.
 # Se tiver outro nome (ex.: "blog"), use baseurl: "/blog"
 url: https://jonathanmorais.github.io
 baseurl: ""
 
-# Links do rodapé
+# Links do rodapÃ©
 footer_links:
   - { name: GitHub, url: "https://github.com/jonathanmorais" }
 
-# ---- Técnico ----
+# ---- TÃ©cnico ----
 permalink: /:title/
 markdown: kramdown
 highlighter: rouge
@@ -24,3 +24,4 @@ plugins:
   - jekyll-feed
   - jekyll-seo-tag
 exclude: [README.md, Gemfile, Gemfile.lock]
+
