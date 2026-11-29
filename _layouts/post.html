@@ -6,7 +6,7 @@ layout: default
     {%- if page.subtitle %}
     <p class="subtitle">{{ page.subtitle }}</p>
     {%- endif %}
-    <p class="byline">Por <a href="{{ site.author_url }}" target="_blank" rel="noopener">{{ page.author | default: site.author }}</a> · {% include date.html date=page.date %}</p>
+    <p class="byline">By <a href="{{ site.author_url }}" target="_blank" rel="noopener">{{ page.author | default: site.author }}</a> · <span class="date">{{ page.date | date: "%B %-d, %Y" }}</span></p>
 
     {{ content }}
 </article>

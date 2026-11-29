@@ -13,11 +13,14 @@
     {{ content }}
 
     <footer>
-        <a href="{{ '/' | relative_url }}">Início</a>
+        {%- if page.body_class == "home" %}
+        <a href="{{ '/blog/' | relative_url }}">Blog</a>
+        {%- else %}
+        <a href="{{ '/' | relative_url }}">Home</a>
+        {%- endif %}
         {%- for link in site.footer_links %}
-        <a href="{{ link.url }}"{% unless link.url contains 'mailto:' %} target="_blank" rel="noopener"{% endunless %}>{{ link.name }}</a>
+        <a href="{{ link.url }}"{% if link.external %} target="_blank" rel="noopener"{% endif %}>{{ link.name }}</a>
         {%- endfor %}
-        <a href="{{ '/feed.xml' | relative_url }}">RSS</a>
     </footer>
 </body>
 </html>

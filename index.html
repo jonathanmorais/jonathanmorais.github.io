@@ -1,15 +1,9 @@
-﻿---
+---
 layout: default
-body_class: listing
+body_class: home
 ---
 <main>
-    <h1>Blog</h1>
-    {% for post in site.posts %}
-    <div class="post">
-        <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
-        <span class="date">{% include date.html date=post.date %}</span>
-    </div>
-    {% endfor %}
+    <p>At Praxis Labs, we explore the craft of building software — from systems architecture and data engineering to the ideas that shape how we think about technology. We write about what we learn along the way.</p>
+
+    <p>Read our <a href="{{ '/blog/' | relative_url }}">blog</a> to learn more about our recent work. Reach out to <a href="mailto:{{ site.email }}">{{ site.email }}</a> for questions, discussion, or collaboration.</p>
 </main>
-
-

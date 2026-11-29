@@ -1,80 +1,112 @@
-﻿/* Blog minimalista: prosa serifada, tÃ­tulos e interface sem serifa. */
-
-:root {
-    --bg: #FFFFFF;
-    --text: #111111;
-    --muted: #666666;
-    --line: #D8D6CF;
-    --soft: #F1F0EC;
-    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    --serif: Charter, "Bitstream Charter", "Sitka Text", Cambria, Georgia, serif;
-    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
-}
-
+/* Praxis Labs — shared site styles
+   Body prose is set in a cross-platform system serif; headings and UI
+   (logo, dates, blog-list links, footer) are system sans for contrast. */
 
 *, *::before, *::after { box-sizing: border-box; }
 
 body {
-    font-family: var(--serif);
-    max-width: 42rem;
+    font-family: Charter, "Bitstream Charter", "Sitka Text", Cambria, Georgia, serif;
+    max-width: 48rem;
     margin: 0 auto;
     padding: 4rem 2rem;
-    background: var(--bg);
-    color: var(--text);
+    background: #FAFAF8;
+    color: #101010;
     line-height: 1.6;
     font-size: 18px;
 }
 
-/* Nome do site (no lugar de um logo) */
+/* ---- Brand / UI (system sans) ---- */
 .logo {
-    display: inline-block;
-    font-family: var(--sans);
+    display: block;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     font-weight: 700;
-    font-size: 1.35rem;
-    letter-spacing: -0.02em;
+    font-size: 1.65rem;
+    letter-spacing: -0.03em;
     text-decoration: none;
+    color: #101010;
     margin-bottom: 3rem;
 }
+.logo:hover { color: #101010; text-decoration: none; }
+.home .logo { font-size: 1.85rem; }
 
-h1, h2, h3 { font-family: var(--sans); font-weight: 600; }
+/* ---- Headings (system sans) ---- */
+h1, h2, h3 {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-weight: 600;
+}
 h1 { font-size: 2rem; line-height: 1.2; letter-spacing: -0.01em; margin-bottom: 0.4rem; }
-h2 { font-size: 1.4rem; line-height: 1.35; margin: 2.4rem 0 0.8rem; }
-h3 { font-size: 1.2rem; line-height: 1.4; margin: 1.8rem 0 0.6rem; }
+h2 { font-size: 1.4rem; line-height: 1.35; margin-top: 2.4rem; margin-bottom: 0.8rem; }
+h3 { font-size: 1.2rem; line-height: 1.4; margin-top: 1.8rem; margin-bottom: 0.6rem; }
+
+/* Blog listing uses a smaller page title than article pages */
 .listing h1 { font-size: 1.6rem; margin-bottom: 2rem; }
 
-.subtitle { font-size: 1.25rem; line-height: 1.45; color: var(--muted); margin: 0 0 0.7rem; }
+/* ---- Article subtitle / standfirst ---- */
+.subtitle {
+    font-size: 1.25rem;
+    line-height: 1.45;
+    color: #555;
+    margin: 0 0 0.7rem;
+}
 
-.date, .byline { font-family: var(--sans); font-size: 0.95rem; color: var(--muted); }
-.date { display: block; }
-.byline { margin: 0 0 2.2rem; }
-.byline .date { display: inline; }
-.byline a { color: var(--muted); }
+/* ---- Date / byline ---- */
+.date {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 0.95rem;
+    color: #555;
+    display: block;
+}
+article .date { margin-bottom: 2.2rem; }
+.listing .post .date { margin-top: 0.2rem; }
 
-p, ul, ol { margin-bottom: 1.2rem; }
-ul, ol { padding-left: 1.5rem; }
+/* ---- Article byline (author + date) ---- */
+.byline {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 0.95rem;
+    color: #555;
+    margin: 0 0 2.2rem;
+}
+.byline .date { display: inline; margin: 0; }
+.byline a { color: #555; }
+.byline a:hover { color: #101010; }
+
+/* ---- Prose ---- */
+p { margin-bottom: 1.2rem; }
+ul, ol { margin-bottom: 1.2rem; padding-left: 1.5rem; }
 li { margin-bottom: 0.5rem; }
 strong { font-weight: 600; }
 
-a { color: var(--text); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
-a:hover { color: var(--muted); }
+a { color: #101010; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
+a:hover { color: #555; }
 
-/* Imagem da home */
-.hero { display: block; width: 120px; height: auto; margin: 0 0 2rem; border-radius: 3px; opacity: 0.9; }
-@media (prefers-color-scheme: dark) { .hero { filter: brightness(0.85); } }
-
-/* Lista de posts */
+/* ---- Blog listing items ---- */
 .post { margin-bottom: 1.8rem; }
-.post a { font-family: var(--sans); font-weight: 600; }
-.post .date { display: inline; margin-left: 0.45rem; font-size: 0.9rem; }
+.post a {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-weight: 600;
+}
 
-/* CÃ³digo */
-code { font-family: var(--mono); font-size: 0.9em; background: var(--soft); padding: 0.1em 0.3em; border-radius: 3px; }
-pre { overflow-x: auto; background: var(--soft); padding: 1rem; border-radius: 4px; margin: 1.2rem 0; font-size: 0.9rem; }
-pre code { background: none; padding: 0; font-size: inherit; }
+/* ---- Code ---- */
+code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    font-size: 0.9em;
+    background: #F1F0EC;
+    padding: 0.1em 0.3em;
+    border-radius: 3px;
+}
+pre {
+    overflow-x: auto;
+    background: #F1F0EC;
+    padding: 1rem;
+    border-radius: 4px;
+    margin: 1.2rem 0;
+    font-size: 0.9rem;
+}
+pre code { background: none; padding: 0; border-radius: 0; font-size: inherit; }
 div.highlighter-rouge { margin: 1.2rem 0; }
 div.highlighter-rouge pre { margin: 0; }
 
-/* Destaque de sintaxe (classes do Rouge) */
+/* ---- Syntax highlighting (Rouge classes) ---- */
 .highlight .c, .highlight .c1, .highlight .cm { color: #8a8a82; font-style: italic; }
 .highlight .k, .highlight .kd, .highlight .kn, .highlight .kr, .highlight .nt { color: #b3521e; }
 .highlight .s, .highlight .s1, .highlight .s2, .highlight .sr { color: #4b7a3d; }
@@ -82,17 +114,75 @@ div.highlighter-rouge pre { margin: 0; }
 .highlight .nc, .highlight .nf, .highlight .kt { color: #2f6f9e; }
 .highlight .nb, .highlight .bp { color: #7a4fa0; }
 
-/* CitaÃ§Ãµes, tabelas, imagens */
-blockquote { margin: 1.5rem 0; padding: 0.2rem 1.1rem; border-left: 3px solid var(--line); color: var(--muted); }
-article table { width: 100%; border-collapse: collapse; font-size: 0.92rem; margin: 1.2rem 0; display: block; overflow-x: auto; }
-article th, article td { border: 1px solid var(--line); padding: 0.65rem 0.75rem; text-align: left; vertical-align: top; }
-article th { font-family: var(--sans); font-weight: 600; background: var(--soft); }
-article img { max-width: 100%; height: auto; display: block; margin: 1.5rem 0; border-radius: 4px; }
+/* ---- Tables ---- */
+article table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.92rem;
+    margin: 1.2rem 0;
+}
+article th,
+article td {
+    border: 1px solid #D8D6CF;
+    padding: 0.65rem 0.75rem;
+    text-align: left;
+    vertical-align: top;
+}
+article th {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-weight: 600;
+    background: #F1F0EC;
+}
 
-hr { border: 0; border-top: 1px solid var(--line); margin: 3rem 0 2rem; }
+/* ---- Images ---- */
+article img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    margin: 1.5rem 0;
+    border-radius: 4px;
+}
+article figure { margin: 1.5rem 0; }
+article figure img { margin: 0; }
+article figcaption {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 0.9rem;
+    color: #555;
+    text-align: center;
+    margin-top: 0.5rem;
+}
+
+/* ---- Blockquotes ---- */
+blockquote {
+    margin: 1.5rem 0;
+    padding: 0.8rem 1.1rem;
+    border-left: 3px solid #D8D6CF;
+    color: #444;
+}
+
+/* ---- Table of contents ---- */
+article nav.toc {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 0.92rem;
+    line-height: 1.45;
+    margin: 1.5rem 0 2.2rem;
+    padding: 0.9rem 1.2rem;
+    border: 1px solid #D8D6CF;
+    border-radius: 4px;
+    background: #F4F3EF;
+}
+
+/* ---- Misc ---- */
+hr {
+    border: 0;
+    border-top: 1px solid #D8D6CF;
+    margin: 3rem 0 2rem;
+}
+.note { color: #555; font-style: italic; }
+.signature { margin-top: 2.5rem; color: #444; }
 
 footer {
-    font-family: var(--sans);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     display: flex;
     flex-wrap: wrap;
     gap: 1rem;
@@ -100,10 +190,9 @@ footer {
     font-size: 0.95rem;
 }
 
+/* ---- Mobile ---- */
 @media (max-width: 480px) {
     body { padding: 2.5rem 1.25rem; }
     h1 { font-size: 1.6rem; }
     .subtitle { font-size: 1.1rem; }
 }
-
-

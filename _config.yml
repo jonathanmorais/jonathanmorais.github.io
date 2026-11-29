@@ -1,21 +1,19 @@
-﻿# ---- Edite aqui ----
 title: Praxis Labs
-description: Escritos sobre software, ideias e o que mais aparecer.
+description: "An applied research lab focused on building software that matters."
 author: Jonathan
 author_url: https://github.com/jonathanmorais
-lang: pt-BR
+lang: en
+email: team@praxislabs.dev
 
-# Se o repositÃ³rio se chamar jonathanmorais.github.io, deixe baseurl vazio.
-# Se tiver outro nome (ex.: "blog"), use baseurl: "/blog"
 url: https://jonathanmorais.github.io
 baseurl: ""
 
-# Links do rodapÃ©
 footer_links:
-  - { name: GitHub, url: "https://github.com/jonathanmorais" }
+  - { name: Contact, url: "mailto:team@praxislabs.dev" }
+  - { name: LinkedIn, url: "https://www.linkedin.com/in/jonathan-morais-lucena/", external: true }
+  - { name: GitHub, url: "https://github.com/jonathanmorais", external: true }
 
-# ---- TÃ©cnico ----
-permalink: /:title/
+permalink: /blog/:title/
 markdown: kramdown
 highlighter: rouge
 kramdown:
@@ -24,4 +22,3 @@ plugins:
   - jekyll-feed
   - jekyll-seo-tag
 exclude: [README.md, Gemfile, Gemfile.lock]
-
