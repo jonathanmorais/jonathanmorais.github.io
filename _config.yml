@@ -1,16 +1,16 @@
-title: Praxis Labs
+title: Lucen Labs
 description: "An applied research lab focused on building software that matters."
 author: Jonathan
 author_url: https://github.com/jonathanmorais
 lang: en
-email: team@praxislabs.dev
+email: jonathan.m.lucena@gmail.com
 
 url: https://jonathanmorais.github.io
 baseurl: ""
 
 footer_links:
-  - { name: Contact, url: "mailto:team@praxislabs.dev" }
-  - { name: LinkedIn, url: "https://www.linkedin.com/in/jonathan-morais-lucena/", external: true }
+  - { name: Contact, url: "mailto:jonathan.m.lucena@gmail.com" }
+  - { name: LinkedIn, url: "https://www.linkedin.com/in/jonathan-morais-Lucen Labsa/", external: true }
   - { name: GitHub, url: "https://github.com/jonathanmorais", external: true }
 
 permalink: /blog/:title/
