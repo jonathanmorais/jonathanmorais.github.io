@@ -3,6 +3,7 @@ layout: post
 title: "Do Your Cells Actually Stay Isolated? A Field Guide to Cell-Based Architectures"
 subtitle: Cells promise that one failure stays in one place. Here's how the pattern really works across the industry — and why today's monitoring can't tell you whether the promise is holding.
 description: An accessible walkthrough of cell-based (cellular) architectures — what a cell is, how cells really communicate, how isolation is built and where it breaks, and a reference architecture for observing isolation. Based on my survey paper.
+image: /assets/og-cell-based-architectures.png
 ---
 
 *This is the reader-friendly version of a survey paper I published on Zenodo: [**Cell-Based Architectures and Their Observability: A Survey**](https://doi.org/10.5281/zenodo.24697531). If you want the formal version — full methodology, tables and ~70 references — grab the PDF there (DOI [10.5281/zenodo.24697531](https://doi.org/10.5281/zenodo.24697531), CC BY 4.0).*

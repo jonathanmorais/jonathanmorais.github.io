@@ -3,6 +3,7 @@ layout: post
 title: What I Learned About How ClickHouse Stores Data on Disk
 subtitle: Parts, Wide vs Compact formats, LowCardinality, and compression codecs — observed hands-on in a local Docker lab.
 description: Hands-on notes from studying ClickHouse's storage layer in a self-hosted observability lab.
+image: /assets/og-clickhouse-storage.png
 ---
 
 I built a local Docker lab to study ClickHouse from the inside out. In this post I write up what I found about the **storage layer**: parts, Wide and Compact formats, LowCardinality, and compression codecs — all observed in practice, with real numbers from my cluster.
