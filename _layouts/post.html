@@ -9,4 +9,12 @@ layout: default
     <p class="byline">By <a href="{{ site.author_url }}" target="_blank" rel="noopener">{{ page.author | default: site.author }}</a> · <span class="date">{{ page.date | date: "%B %-d, %Y" }}</span></p>
 
     {{ content }}
+
+    {%- assign share_url = page.url | absolute_url | cgi_escape -%}
+    {%- assign share_text = page.title | cgi_escape -%}
+    <div class="share">
+        <span class="share-label">Share this post</span>
+        <a class="share-link" href="https://www.linkedin.com/sharing/share-offsite/?url={{ share_url }}" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="share-link" href="https://twitter.com/intent/tweet?url={{ share_url }}&amp;text={{ share_text }}" target="_blank" rel="noopener">X / Twitter</a>
+    </div>
 </article>
