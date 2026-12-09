@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "From Bare Metal to Programmable Infrastructure: Operating 60 Kubernetes Clusters with Kamaji, Cluster API, Metal3 and Ceph"
-subtitle: We don't just hand customers bare-metal clusters. We built a programmable physical layer that hosts dozens of isolated Kubernetes control planes and manages the lifecycle of their worker nodes independently. Here's how the Dell PowerEdge fleet and the orchestration on top of it actually fit together.
+
 description: A field report on running a programmable bare-metal platform — a Dell PowerEdge fleet driven over Redfish, Hosted Control Planes with Kamaji, node lifecycle with Cluster API and Metal3/Ironic, Ceph for storage, and management cells for blast-radius isolation.
 image:
   path: /assets/og-programmable-bare-metal.png
