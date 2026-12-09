@@ -5,9 +5,9 @@ subtitle: We don't just hand customers bare-metal clusters. We built a programma
 description: A field report on running a programmable bare-metal platform — a Dell PowerEdge fleet driven over Redfish, Hosted Control Planes with Kamaji, node lifecycle with Cluster API and Metal3/Ironic, Ceph for storage, and management cells for blast-radius isolation.
 image:
   path: /assets/og-programmable-bare-metal.png
-  width: 1200
-  height: 630
-  alt: "From Bare Metal to Programmable Infrastructure — Lucen Labs blog"
+  width: 537
+  height: 860
+  alt: "From Bare Metal to Programmable Infrastructure — an illustrative Dell PowerEdge rack — Lucen Labs blog"
 ---
 
 *This is **Part 1** of a series on running a bare-metal Kubernetes platform at scale. It unifies the two foundational pieces — the physical fleet and the orchestration layer — into one story, told through a hypothetical case study: an industrial **Digital Twin platform** running on bare metal. A later part covers the GPU and Token-as-a-Service layer that rides on top of all of this. Every number here comes from a representative build; treat them as illustrative engineering assumptions, not measured benchmarks or an SLA.*
