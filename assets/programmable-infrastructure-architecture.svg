@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 820" role="img" aria-label="A layered architecture for programmable physical infrastructure supporting a Digital Twin platform. At the top, the Digital Twin platform of 60 Kubernetes clusters across 20 facilities consumes capacity but is never a synchronous dependency of the layers below it; that top link is asynchronous and off the critical path. Below it, three control-plane layers: infrastructure automation (Ansible plus Python controllers, with hardware profiles and desired state in Git); fleet management via Dell OpenManage Enterprise handling inventory, health, firmware compliance and staged jobs; and a lifecycle and health controller running a state machine, reconciliation and hardware-event correlation. Beneath those, an out-of-band management layer of iDRAC plus Redfish on an isolated BMC network. At the base, the Dell PowerEdge fleet of about 120 R660 and R760 nodes, partitioned into four pools: management clusters, Ceph storage, tenant worker pools and GPU compute pools. Configuration, jobs and OS images flow downward; inventory, health and events flow upward.">
+  <style>
+    :root { color-scheme: light dark; }
+    svg { --bg: #f6f7f5; --surface: #ffffff; --fg: #1d2421; --muted: #5d6863; --line: #c9d0cc;
+          --region: #eceff0; --accent: #0f7a6c; --accent-soft: #d8eeea;
+          --font-body: system-ui, -apple-system, "Segoe UI", sans-serif;
+          --font-mono: ui-monospace, "SFMono-Regular", Menlo, monospace; }
+    @media (prefers-color-scheme: dark) {
+      svg { --bg: #141917; --surface: #1c2320; --fg: #e3e9e6; --muted: #9aa6a0; --line: #3a4541;
+            --region: #19201d; --accent: #4cc3b1; --accent-soft: #173a35; } }
+    .canvas { fill: var(--bg); }
+    .box { fill: var(--surface); stroke: var(--fg); stroke-width: 1.2; }
+    .box-accent { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 1.6; }
+    .region { fill: var(--region); stroke: var(--muted); stroke-width: 1; stroke-dasharray: 5 4; }
+    .t-title { font: 600 15px var(--font-body); fill: var(--fg); }
+    .t-sub { font: 400 12px var(--font-mono); fill: var(--muted); }
+    .t-region { font: 500 11px var(--font-mono); fill: var(--muted); letter-spacing: .08em; text-transform: uppercase; }
+    .t-edge { font: 500 11px var(--font-mono); fill: var(--fg); }
+    .t-edge-accent { font: 500 11px var(--font-mono); fill: var(--accent); }
+    .e-data { stroke: var(--fg); stroke-width: 1.6; fill: none; }
+    .e-async { stroke: var(--muted); stroke-width: 1.5; stroke-dasharray: 5 4; fill: none; }
+  </style>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--fg)"/></marker>
+    <marker id="arr-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker>
+  </defs>
+
+  <rect class="canvas" x="0" y="0" width="1200" height="820"/>
+
+  <!-- Consumer: Digital Twin platform -->
+  <rect class="box-accent" x="60" y="38" width="1080" height="84" rx="8"/>
+  <text class="t-title" x="600" y="72" text-anchor="middle">Digital Twin platform</text>
+  <text class="t-sub" x="600" y="96" text-anchor="middle">60 Kubernetes clusters · 20 industrial facilities · consumes capacity, never a synchronous dependency</text>
+
+  <!-- async link down -->
+  <path class="e-async" d="M555 122 L555 164" marker-end="url(#arr-m)"/>
+  <path class="e-async" d="M645 164 L645 122" marker-end="url(#arr-m)"/>
+  <text class="t-edge" x="662" y="138" text-anchor="start">capabilities &amp; health ▲</text>
+  <text class="t-edge" x="662" y="153" text-anchor="start">allocation &amp; drain ▼</text>
+  <text class="t-edge-accent" x="538" y="146" text-anchor="end">async · off critical path</text>
+
+  <!-- Control-plane region -->
+  <rect class="region" x="60" y="168" width="1080" height="330" rx="8"/>
+  <text class="t-region" x="78" y="190" text-anchor="start">Programmable physical infrastructure — control plane</text>
+
+  <!-- Layer: automation -->
+  <rect class="box" x="90" y="204" width="1020" height="72" rx="6"/>
+  <text class="t-title" x="600" y="236" text-anchor="middle">Infrastructure automation</text>
+  <text class="t-sub" x="600" y="258" text-anchor="middle">Ansible + Python controllers · hardware profiles &amp; desired state in Git</text>
+
+  <path class="e-data" d="M555 276 L555 300" marker-end="url(#arr)"/>
+  <path class="e-data" d="M645 300 L645 276" marker-end="url(#arr)"/>
+
+  <!-- Layer: fleet management -->
+  <rect class="box" x="90" y="302" width="1020" height="72" rx="6"/>
+  <text class="t-title" x="600" y="334" text-anchor="middle">Fleet management — OpenManage Enterprise</text>
+  <text class="t-sub" x="600" y="356" text-anchor="middle">inventory · health rollups · firmware compliance · staged jobs</text>
+
+  <path class="e-data" d="M555 374 L555 398" marker-end="url(#arr)"/>
+  <path class="e-data" d="M645 398 L645 374" marker-end="url(#arr)"/>
+
+  <!-- Layer: lifecycle controller -->
+  <rect class="box" x="90" y="400" width="1020" height="72" rx="6"/>
+  <text class="t-title" x="600" y="432" text-anchor="middle">Lifecycle &amp; health controller</text>
+  <text class="t-sub" x="600" y="454" text-anchor="middle">state machine · reconciliation · hardware-event correlation</text>
+
+  <!-- down to OOB -->
+  <path class="e-data" d="M555 498 L555 546" marker-end="url(#arr)"/>
+  <path class="e-data" d="M645 546 L645 498" marker-end="url(#arr)"/>
+  <text class="t-edge" x="662" y="520" text-anchor="start">config · jobs · OS image ▼</text>
+  <text class="t-edge" x="538" y="520" text-anchor="end">▲ inventory · health · events</text>
+
+  <!-- Out-of-band band -->
+  <rect class="box" x="60" y="550" width="1080" height="70" rx="6"/>
+  <text class="t-title" x="600" y="582" text-anchor="middle">Out-of-band management — iDRAC + Redfish</text>
+  <text class="t-sub" x="600" y="604" text-anchor="middle">per-server BMC · manageable before the OS exists and after it crashes · isolated BMC network</text>
+
+  <path class="e-data" d="M555 620 L555 652" marker-end="url(#arr)"/>
+  <path class="e-data" d="M645 652 L645 620" marker-end="url(#arr)"/>
+
+  <!-- Fleet region -->
+  <rect class="region" x="60" y="656" width="1080" height="140" rx="8"/>
+  <text class="t-region" x="78" y="678" text-anchor="start">Dell PowerEdge fleet — ~120 nodes · R660 / R760</text>
+
+  <rect class="box" x="90" y="692" width="240" height="86" rx="6"/>
+  <text class="t-title" x="210" y="730" text-anchor="middle">Management</text>
+  <text class="t-sub" x="210" y="752" text-anchor="middle">orchestration brain</text>
+
+  <rect class="box" x="346" y="692" width="240" height="86" rx="6"/>
+  <text class="t-title" x="466" y="730" text-anchor="middle">Ceph storage</text>
+  <text class="t-sub" x="466" y="752" text-anchor="middle">block + object</text>
+
+  <rect class="box" x="602" y="692" width="240" height="86" rx="6"/>
+  <text class="t-title" x="722" y="730" text-anchor="middle">Tenant workers</text>
+  <text class="t-sub" x="722" y="752" text-anchor="middle">recycled on demand</text>
+
+  <rect class="box-accent" x="858" y="692" width="240" height="86" rx="6"/>
+  <text class="t-title" x="978" y="730" text-anchor="middle">GPU compute</text>
+  <text class="t-sub" x="978" y="752" text-anchor="middle">inference · serving</text>
+</svg>
