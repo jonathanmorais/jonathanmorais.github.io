@@ -1,0 +1,146 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 620" role="img" aria-label="An illustration of a Dell PowerEdge rack cabinet. From top to bottom: a top-of-rack network switch, two 1U management servers, four 1U tenant worker servers, two 2U GPU servers, three 2U Ceph storage servers with front drive bays, and a power distribution unit at the bottom. A thin stripe on the left of each server marks its role, and each server shows a power and a status LED.">
+  <style>
+    :root { color-scheme: light dark; }
+    svg { --bg: #f6f7f5; --surface: #ffffff; --fg: #1d2421; --muted: #5d6863; --line: #c9d0cc;
+          --frame: #d7dcd9; --slot: #e7eae8; --accent: #0f7a6c; --accent-soft: #d8eeea;
+          --amber: #c8841a;
+          --font-body: system-ui, -apple-system, "Segoe UI", sans-serif;
+          --font-mono: ui-monospace, "SFMono-Regular", Menlo, monospace; }
+    @media (prefers-color-scheme: dark) {
+      svg { --bg: #141917; --surface: #222a27; --fg: #e3e9e6; --muted: #9aa6a0; --line: #3a4541;
+            --frame: #0f1412; --slot: #161c19; --accent: #4cc3b1; --accent-soft: #173a35;
+            --amber: #d9a24a; } }
+    .canvas { fill: var(--bg); }
+    .frame { fill: var(--frame); stroke: var(--fg); stroke-width: 1.4; }
+    .slot  { fill: var(--slot); stroke: var(--line); stroke-width: 1; }
+    .unit  { fill: var(--surface); stroke: var(--fg); stroke-width: 1.1; }
+    .vent  { fill: var(--line); }
+    .bay   { fill: var(--slot); stroke: var(--line); stroke-width: 0.8; }
+    .led-on { fill: var(--accent); }
+    .led-amber { fill: var(--amber); }
+    .led-off { fill: var(--line); }
+    .stripe-a { fill: var(--accent); }
+    .stripe-m { fill: var(--muted); }
+    .t-label { font: 500 10px var(--font-mono); fill: var(--fg); }
+    .t-cap   { font: 600 12px var(--font-body); fill: var(--muted); letter-spacing: .04em; }
+    .t-foot  { font: 400 10px var(--font-mono); fill: var(--muted); }
+  </style>
+
+  <rect class="canvas" x="0" y="0" width="440" height="620"/>
+  <text class="t-cap" x="40" y="26" text-anchor="start">DELL POWEREDGE · illustrative</text>
+
+  <!-- Cabinet frame -->
+  <rect class="frame" x="40" y="38" width="310" height="540" rx="8"/>
+  <!-- mounting rails -->
+  <rect class="slot" x="58" y="52" width="274" height="512" rx="3"/>
+
+  <!-- top-of-rack switch -->
+  <rect class="unit" x="64" y="58" width="262" height="22" rx="2"/>
+  <rect class="stripe-m" x="66" y="60" width="4" height="18"/>
+  <g class="vent"><rect x="120" y="66" width="60" height="2"/><rect x="120" y="70" width="60" height="2"/></g>
+  <circle class="led-on" cx="315" cy="69" r="3"/>
+  <text class="t-label" x="80" y="73" text-anchor="start">ToR switch</text>
+
+  <!-- management 1U x2 -->
+  <g>
+    <rect class="unit" x="64" y="86" width="262" height="24" rx="2"/>
+    <rect class="stripe-a" x="66" y="88" width="4" height="20"/>
+    <g class="vent"><rect x="200" y="94" width="70" height="2"/><rect x="200" y="98" width="70" height="2"/><rect x="200" y="102" width="70" height="2"/></g>
+    <circle class="led-on" cx="309" cy="98" r="3"/><circle class="led-off" cx="319" cy="98" r="3"/>
+    <text class="t-label" x="80" y="102" text-anchor="start">mgmt · R660</text>
+  </g>
+  <g>
+    <rect class="unit" x="64" y="114" width="262" height="24" rx="2"/>
+    <rect class="stripe-a" x="66" y="116" width="4" height="20"/>
+    <g class="vent"><rect x="200" y="122" width="70" height="2"/><rect x="200" y="126" width="70" height="2"/><rect x="200" y="130" width="70" height="2"/></g>
+    <circle class="led-on" cx="309" cy="126" r="3"/><circle class="led-off" cx="319" cy="126" r="3"/>
+    <text class="t-label" x="80" y="130" text-anchor="start">mgmt · R660</text>
+  </g>
+
+  <!-- tenant workers 1U x4 -->
+  <g>
+    <rect class="unit" x="64" y="144" width="262" height="22" rx="2"/>
+    <rect class="stripe-m" x="66" y="146" width="4" height="18"/>
+    <g class="vent"><rect x="200" y="151" width="70" height="2"/><rect x="200" y="155" width="70" height="2"/></g>
+    <circle class="led-on" cx="309" cy="155" r="3"/><circle class="led-off" cx="319" cy="155" r="3"/>
+    <text class="t-label" x="80" y="159" text-anchor="start">worker · R660</text>
+  </g>
+  <g>
+    <rect class="unit" x="64" y="170" width="262" height="22" rx="2"/>
+    <rect class="stripe-m" x="66" y="172" width="4" height="18"/>
+    <g class="vent"><rect x="200" y="177" width="70" height="2"/><rect x="200" y="181" width="70" height="2"/></g>
+    <circle class="led-on" cx="309" cy="181" r="3"/><circle class="led-off" cx="319" cy="181" r="3"/>
+    <text class="t-label" x="80" y="185" text-anchor="start">worker · R660</text>
+  </g>
+  <g>
+    <rect class="unit" x="64" y="196" width="262" height="22" rx="2"/>
+    <rect class="stripe-m" x="66" y="198" width="4" height="18"/>
+    <g class="vent"><rect x="200" y="203" width="70" height="2"/><rect x="200" y="207" width="70" height="2"/></g>
+    <circle class="led-on" cx="309" cy="207" r="3"/><circle class="led-off" cx="319" cy="207" r="3"/>
+    <text class="t-label" x="80" y="211" text-anchor="start">worker · R660</text>
+  </g>
+  <g>
+    <rect class="unit" x="64" y="222" width="262" height="22" rx="2"/>
+    <rect class="stripe-m" x="66" y="224" width="4" height="18"/>
+    <g class="vent"><rect x="200" y="229" width="70" height="2"/><rect x="200" y="233" width="70" height="2"/></g>
+    <circle class="led-amber" cx="309" cy="233" r="3"/><circle class="led-off" cx="319" cy="233" r="3"/>
+    <text class="t-label" x="80" y="237" text-anchor="start">worker · R660</text>
+  </g>
+
+  <!-- GPU 2U x2 -->
+  <g>
+    <rect class="unit" x="64" y="250" width="262" height="40" rx="2"/>
+    <rect class="stripe-a" x="66" y="252" width="4" height="36"/>
+    <g class="vent"><rect x="190" y="262" width="90" height="3"/><rect x="190" y="269" width="90" height="3"/><rect x="190" y="276" width="90" height="3"/></g>
+    <circle class="led-on" cx="309" cy="270" r="3.3"/><circle class="led-on" cx="320" cy="270" r="3.3"/>
+    <text class="t-label" x="80" y="274" text-anchor="start">GPU · R760 (2U)</text>
+  </g>
+  <g>
+    <rect class="unit" x="64" y="294" width="262" height="40" rx="2"/>
+    <rect class="stripe-a" x="66" y="296" width="4" height="36"/>
+    <g class="vent"><rect x="190" y="306" width="90" height="3"/><rect x="190" y="313" width="90" height="3"/><rect x="190" y="320" width="90" height="3"/></g>
+    <circle class="led-on" cx="309" cy="314" r="3.3"/><circle class="led-on" cx="320" cy="314" r="3.3"/>
+    <text class="t-label" x="80" y="318" text-anchor="start">GPU · R760 (2U)</text>
+  </g>
+
+  <!-- Ceph storage 2U x3 with drive bays -->
+  <g>
+    <rect class="unit" x="64" y="340" width="262" height="42" rx="2"/>
+    <rect class="stripe-m" x="66" y="342" width="4" height="38"/>
+    <rect class="bay" x="78" y="347" width="14" height="28"/><rect class="bay" x="96" y="347" width="14" height="28"/><rect class="bay" x="114" y="347" width="14" height="28"/><rect class="bay" x="132" y="347" width="14" height="28"/><rect class="bay" x="150" y="347" width="14" height="28"/><rect class="bay" x="168" y="347" width="14" height="28"/><rect class="bay" x="186" y="347" width="14" height="28"/><rect class="bay" x="204" y="347" width="14" height="28"/>
+    <circle class="led-on" cx="314" cy="361" r="3"/>
+    <text class="t-label" x="234" y="365" text-anchor="start">Ceph</text>
+  </g>
+  <g>
+    <rect class="unit" x="64" y="386" width="262" height="42" rx="2"/>
+    <rect class="stripe-m" x="66" y="388" width="4" height="38"/>
+    <rect class="bay" x="78" y="393" width="14" height="28"/><rect class="bay" x="96" y="393" width="14" height="28"/><rect class="bay" x="114" y="393" width="14" height="28"/><rect class="bay" x="132" y="393" width="14" height="28"/><rect class="bay" x="150" y="393" width="14" height="28"/><rect class="bay" x="168" y="393" width="14" height="28"/><rect class="bay" x="186" y="393" width="14" height="28"/><rect class="bay" x="204" y="393" width="14" height="28"/>
+    <circle class="led-on" cx="314" cy="407" r="3"/>
+    <text class="t-label" x="234" y="411" text-anchor="start">Ceph</text>
+  </g>
+  <g>
+    <rect class="unit" x="64" y="432" width="262" height="42" rx="2"/>
+    <rect class="stripe-m" x="66" y="434" width="4" height="38"/>
+    <rect class="bay" x="78" y="439" width="14" height="28"/><rect class="bay" x="96" y="439" width="14" height="28"/><rect class="bay" x="114" y="439" width="14" height="28"/><rect class="bay" x="132" y="439" width="14" height="28"/><rect class="bay" x="150" y="439" width="14" height="28"/><rect class="bay" x="168" y="439" width="14" height="28"/><rect class="bay" x="186" y="439" width="14" height="28"/><rect class="bay" x="204" y="439" width="14" height="28"/>
+    <circle class="led-on" cx="314" cy="453" r="3"/>
+    <text class="t-label" x="234" y="457" text-anchor="start">Ceph</text>
+  </g>
+
+  <!-- blank + PDU -->
+  <rect class="unit" x="64" y="482" width="262" height="18" rx="2"/>
+  <g class="vent"><rect x="78" y="489" width="230" height="2"/><rect x="78" y="493" width="230" height="2"/></g>
+
+  <rect class="unit" x="64" y="506" width="262" height="30" rx="2"/>
+  <rect class="stripe-a" x="66" y="508" width="4" height="26"/>
+  <circle class="led-on" cx="86" cy="521" r="3"/><circle class="led-on" cx="98" cy="521" r="3"/>
+  <g class="vent"><rect x="150" y="515" width="14" height="12"/><rect x="170" y="515" width="14" height="12"/><rect x="190" y="515" width="14" height="12"/><rect x="210" y="515" width="14" height="12"/><rect x="230" y="515" width="14" height="12"/></g>
+  <text class="t-label" x="258" y="525" text-anchor="start">PDU</text>
+
+  <!-- legend -->
+  <g>
+    <rect class="stripe-a" x="40" y="594" width="12" height="4"/>
+    <text class="t-foot" x="58" y="599" text-anchor="start">management / GPU / power</text>
+    <rect class="stripe-m" x="250" y="594" width="12" height="4"/>
+    <text class="t-foot" x="268" y="599" text-anchor="start">workers / storage</text>
+  </g>
+</svg>
