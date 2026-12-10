@@ -12,11 +12,13 @@ image:
 
 *This is **Part 1** of a series on running a bare-metal Kubernetes platform at scale. It unifies the two foundational pieces — the physical fleet and the orchestration layer — into one story, told through a hypothetical case study: an industrial **Digital Twin platform** running on bare metal. A later part covers the GPU and Token-as-a-Service layer that rides on top of all of this. Every number here comes from a representative build; treat them as illustrative engineering assumptions, not measured benchmarks or an SLA.*
 
-Most "bare-metal Kubernetes" write-ups stop at a satisfying but shallow milestone: PXE-boot some servers, run an installer, and you have a cluster. That's provisioning. It is not a platform.
+Most bare-metal Kubernetes guides stop at provisioning: PXE-boot servers, install Kubernetes, call it a cluster. That's not a platform.
 
-Our case study makes that concrete. Imagine an industrial technology company running a **Digital Twin platform** across **20 facilities** — live digital representations of physical equipment, fed by plant telemetry, driving simulations and analytics. Each facility runs three workload clusters (edge acquisition, twin runtime, simulation/analytics), which is where the **60 clusters** come from. These are systems that cannot simply stop, sitting in plants nobody walks into casually.
+Consider an industrial company running a **Digital Twin platform** across **20 facilities**. Three workload clusters per facility — edge acquisition, twin runtime, simulation/analytics — gives you **60 clusters** backing systems that can't simply stop.
 
-The moment you have to run those 60 clusters — each needing its own control plane, its own node pools, its own upgrade cadence, and a blast radius that doesn't take everyone down at once — provisioning stops being the hard part. The hard part is turning racks of physical servers into something you can *drive with an API*, the same way you drive VMs in a cloud.
+![A Digital Twin illustrated: a physical asset (left) sends data to a processing layer (center), which feeds information back and maintains a digital representation (right).](/assets/digital-twin-concept.png)
+
+At that scale, each cluster needs its own control plane, its own node pools, its own upgrade cadence, and a blast radius that doesn't take everyone down at once. Provisioning isn't the hard part. The hard part is making the physical fleet *as programmable as cloud infrastructure*.
 
 That reframes the whole objective. So before anything else, here is the thesis the rest of this series is built on:
 
@@ -39,16 +41,16 @@ In a representative build this is roughly **120 PowerEdge nodes** — a mix of *
 
 ![An illustrative Dell PowerEdge rack: a top-of-rack switch, two 1U management servers, four 1U tenant workers, two 2U GPU servers, three 2U Ceph storage servers with front drive bays, and a power distribution unit — one physical expression of the four role pools.](/assets/dell-poweredge-rack.svg)
 
-And here's the thing the orchestration layer quietly depends on: a Kubernetes cluster can reschedule a pod off a sick node, but it cannot fix a failing DIMM, a degraded NVMe drive, a stale firmware baseline or a dead power supply. At ten servers you handle those by hand. At 120 — some of them in facilities nobody visits casually — hand-management is the bottleneck. The platform only works if the *physical* layer is as API-driven as everything above it.
+But Kubernetes can reschedule a pod — it can't fix a failing DIMM, a degraded drive, or a dead PSU. At 120 servers across facilities nobody visits casually, hand-management is the bottleneck. The platform only works if the *physical* layer is as API-driven as everything above it.
 
 ### Out-of-band: driving a server without its OS
 
-The feature that makes PowerEdge programmable isn't the CPU count — it's the **iDRAC**, the baseboard management controller (BMC) baked into every server. The iDRAC runs on its own processor and its own network port, *independent of the operating system*. That independence is the whole game:
+What makes PowerEdge programmable is the **iDRAC** — the baseboard management controller (BMC) built into every server. It runs on its own processor and network port, *independent of the host OS*:
 
-- You can inspect and provision a server **before any OS exists** on it.
-- You can still read health, power state and logs **after the OS has crashed** — the box is dead to SSH but the iDRAC answers fine.
+- You can inspect and provision a server **before any OS exists**.
+- You can read health, power state and logs **after the OS has crashed** — dead to SSH, but the iDRAC answers fine.
 
-So the automation never has to assume a working OS to manage the machine. That's what "out-of-band" buys you, and it's why a reinstall or a diagnosis doesn't require someone standing at the rack.
+The automation never assumes a working OS. That's what "out-of-band" means in practice: reinstalls and diagnostics don't require someone at the rack.
 
 ### Redfish: the server as a REST resource
 
@@ -64,6 +66,8 @@ The iDRAC exposes its capabilities through **Redfish**, a DMTF-standard HTTP+JSO
 | `EventService` | Health-event subscriptions |
 
 The catch worth stating up front: Redfish *standardizes the model*, but firmware generations and vendor OEM extensions differ. Robust automation **discovers capabilities** rather than assuming every server supports every operation — a lesson that bites anyone who writes one code path for a mixed fleet.
+
+![A Dell iDRAC network card — the dedicated BMC module that gives each PowerEdge server its out-of-band management interface, independent of the host OS.](/assets/dell-idrac-card.png)
 
 ### From one server to a fleet
 
@@ -87,9 +91,11 @@ A box with a degraded storage controller does **not** reach `Available` just bec
 
 Physical servers rarely fail cleanly — they *degrade*. A drive starts logging errors; memory throws corrected-ECC events; a PSU loses redundancy; a thermal sensor creeps past a threshold. If those signals stay trapped inside each iDRAC, you find out when a workload falls over.
 
-So hardware telemetry flows out as infrastructure events: `iDRAC → Redfish events → fleet manager → event collector → health controller`, feeding a dashboard, a maintenance workflow, and the platform layer. The crucial design rule is that the **hardware controller and the Kubernetes layer stay separate but coordinated**: the hardware controller knows a node is *unhealthy*; only Kubernetes knows whether it's *safe to drain*. Conflate those two and you reboot a server out from under live workloads. (Worth noting: full iDRAC telemetry streaming is a licensed, generation-dependent feature — the pipeline has to be designed around what your actual servers can emit, not what a datasheet promises.)
+Hardware telemetry flows out as infrastructure events: `iDRAC → Redfish events → fleet manager → event collector → health controller`, feeding dashboards, maintenance workflows, and the platform layer. The key design rule: **hardware controller and Kubernetes layer stay separate but coordinated**. The hardware controller knows a node is *unhealthy*; only Kubernetes knows whether it's *safe to drain*. Conflate those and you reboot a server out from under live workloads. (Full iDRAC telemetry streaming is a licensed, generation-dependent feature — design around what your servers actually emit, not what a datasheet promises.)
 
-Put together, the physical layer looks like this — a stack of control-plane layers standing between the Digital Twin platform and the raw PowerEdge fleet, with config flowing down and health flowing up:
+Put together, the physical layer looks like this — config flowing down, health flowing up:
+
+
 
 ![A layered architecture for programmable physical infrastructure. The Digital Twin platform (60 clusters, 20 facilities) sits on top and consumes capacity over an asynchronous, off-critical-path link. Below it, three control-plane layers: infrastructure automation (Ansible + controllers, profiles in Git), fleet management (OpenManage Enterprise), and a lifecycle & health controller. Beneath those, out-of-band management via iDRAC + Redfish on an isolated BMC network, and at the base the Dell PowerEdge fleet partitioned into management, Ceph storage, tenant worker and GPU pools.](/assets/programmable-infrastructure-architecture.svg)
 
@@ -127,6 +133,8 @@ So how does a declarative `Machine` object become a booted, kubelet-running Dell
 - **[Metal3](https://metal3.io/)** — the CAPI infrastructure provider for bare metal. It represents each physical server as a `BareMetalHost` (BMH) custom resource. Your cluster's physical inventory becomes Kubernetes objects you can `kubectl get`.
 - **Bare Metal Operator (BMO)** — the controller that reconciles those `BareMetalHost` objects: enroll a server, inspect it, provision an OS image onto it, deprovision it when it's released.
 - **[Ironic](https://ironicbaremetal.org/)** — the battle-tested OpenStack bare-metal engine BMO drives under the hood. Ironic does the unglamorous work: control power, set the boot device, stream an OS image onto local disk, hand the node back.
+
+![The Metal3 provisioning stack: a Kubernetes Machine object flows through Metal3 (CAPI bare-metal provider), Bare Metal Operator (BMO) for lifecycle reconciliation, and Ironic (OpenStack bare-metal engine) to boot and provision a Dell PowerEdge server, with node-ready status flowing back into Kubernetes.](/assets/metal3-bmo-ironic-stack.png)
 
 ### Dell Redfish integration
 
