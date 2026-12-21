@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 660" role="img" aria-label="A line chart of theoretical peak single-precision performance in GFLOP per second, on a logarithmic scale from 100 to 10,000, for the years 2007 to 2016. Four series are plotted. NVIDIA GeForce GPUs rise from about 500 GFLOP/s in 2007 to roughly 10,000 by 2016. AMD Radeon GPUs rise from about 500 to around 5,000 by 2015. Both GPU vendors sit far above the CPUs throughout. Intel Xeon server CPUs climb more slowly from about 100 GFLOP/s to roughly 1,500, staying an order of magnitude below the GPUs for most of the period. Intel Xeon Phi accelerators appear from 2013, rising from about 2,400 to roughly 6,900 by 2016. The clear takeaway is that GPU peak throughput opened and held a roughly tenfold lead over server CPUs. Chart recreated after Karl Rupp's CPU, GPU and MIC hardware-characteristics data.">
+  <style>
+    :root { color-scheme: light dark; }
+    svg { --bg: #f6f7f5; --surface: #ffffff; --fg: #1d2421; --muted: #5d6863; --grid: #e2e6e3; --axis: #c2c8c4;
+          --s-cpu: #257de0; --s-nv: #00b894; --s-amd: #f47230; --s-phi: #f2a600;
+          --font-body: system-ui, -apple-system, "Segoe UI", sans-serif;
+          --font-mono: ui-monospace, "SFMono-Regular", Menlo, monospace; }
+    @media (prefers-color-scheme: dark) {
+      svg { --bg: #141917; --surface: #1c2320; --fg: #e3e9e6; --muted: #9aa6a0; --grid: #2b3531; --axis: #47524d;
+            --s-cpu: #338ced; --s-nv: #00a888; --s-amd: #e76624; --s-phi: #d28e05; } }
+    .canvas { fill: var(--bg); }
+    .grid { stroke: var(--grid); stroke-width: 1; stroke-dasharray: 4 4; }
+    .axis { stroke: var(--axis); stroke-width: 1.4; }
+    .t-title { font: 600 18px var(--font-body); fill: var(--fg); }
+    .t-axis { font: 500 12px var(--font-mono); fill: var(--muted); }
+    .t-ytitle { font: 500 12px var(--font-mono); fill: var(--muted); }
+    .t-leg { font: 500 13px var(--font-body); fill: var(--fg); }
+    .t-src { font: 400 11px var(--font-mono); fill: var(--muted); }
+    .ln { fill: none; stroke-width: 2.4; stroke-linejoin: round; stroke-linecap: round; }
+    .cpu { stroke: var(--s-cpu); } .nv { stroke: var(--s-nv); } .amd { stroke: var(--s-amd); } .phi { stroke: var(--s-phi); }
+    .m-cpu { fill: var(--s-cpu); } .m-nv { fill: var(--s-nv); } .m-amd { fill: var(--s-amd); } .m-phi { fill: var(--s-phi); }
+    .leg-box { fill: var(--surface); stroke: var(--axis); stroke-width: 1; }
+  </style>
+
+  <rect class="canvas" x="0" y="0" width="1200" height="660"/>
+
+  <text class="t-title" x="545" y="40" text-anchor="middle">Theoretical peak performance — single precision</text>
+
+  <!-- Gridlines + y labels (log scale) -->
+  <line class="grid" x1="90" y1="80"  x2="1000" y2="80"/>
+  <line class="grid" x1="90" y1="320" x2="1000" y2="320"/>
+  <line class="grid" x1="90" y1="560" x2="1000" y2="560"/>
+  <text class="t-axis" x="78" y="84"  text-anchor="end">10⁴</text>
+  <text class="t-axis" x="78" y="324" text-anchor="end">10³</text>
+  <text class="t-axis" x="78" y="564" text-anchor="end">10²</text>
+
+  <!-- axes -->
+  <line class="axis" x1="90" y1="80" x2="90" y2="560"/>
+  <line class="axis" x1="90" y1="560" x2="1000" y2="560"/>
+
+  <!-- x ticks -->
+  <g text-anchor="middle">
+    <text class="t-axis" x="191"  y="582">2008</text>
+    <text class="t-axis" x="393"  y="582">2010</text>
+    <text class="t-axis" x="596"  y="582">2012</text>
+    <text class="t-axis" x="798"  y="582">2014</text>
+    <text class="t-axis" x="1000" y="582">2016</text>
+  </g>
+  <text class="t-axis" x="545" y="612" text-anchor="middle">End of year</text>
+  <text class="t-ytitle" x="26" y="320" text-anchor="middle" transform="rotate(-90 26 320)">GFLOP/sec · log scale</text>
+
+  <!-- AMD Radeon -->
+  <polyline class="ln amd" points="90,392 191,301 292,216 393,217 494,217 596,168 697,168 798,148 899,151"/>
+  <!-- NVIDIA GeForce -->
+  <polyline class="ln nv" points="90,392 191,328 292,314 393,272 494,272 596,202 697,163 798,150 899,132 1000,80"/>
+  <!-- Intel Xeon Phi (appears 2013) -->
+  <polyline class="ln phi" points="697,229 1000,119" stroke-dasharray="7 5"/>
+  <!-- Intel Xeon CPU -->
+  <polyline class="ln cpu" points="90,560 191,553 292,553 393,511 494,505 596,424 697,388 798,293 899,293 1000,278"/>
+
+  <!-- markers -->
+  <g>
+    <circle class="m-amd" cx="90" cy="392" r="3.2"/><circle class="m-amd" cx="191" cy="301" r="3.2"/><circle class="m-amd" cx="292" cy="216" r="3.2"/><circle class="m-amd" cx="393" cy="217" r="3.2"/><circle class="m-amd" cx="494" cy="217" r="3.2"/><circle class="m-amd" cx="596" cy="168" r="3.2"/><circle class="m-amd" cx="697" cy="168" r="3.2"/><circle class="m-amd" cx="798" cy="148" r="3.2"/><circle class="m-amd" cx="899" cy="151" r="3.2"/>
+    <circle class="m-nv" cx="90" cy="392" r="3.2"/><circle class="m-nv" cx="191" cy="328" r="3.2"/><circle class="m-nv" cx="292" cy="314" r="3.2"/><circle class="m-nv" cx="393" cy="272" r="3.2"/><circle class="m-nv" cx="494" cy="272" r="3.2"/><circle class="m-nv" cx="596" cy="202" r="3.2"/><circle class="m-nv" cx="697" cy="163" r="3.2"/><circle class="m-nv" cx="798" cy="150" r="3.2"/><circle class="m-nv" cx="899" cy="132" r="3.2"/><circle class="m-nv" cx="1000" cy="80" r="3.2"/>
+    <circle class="m-phi" cx="697" cy="229" r="3.2"/><circle class="m-phi" cx="1000" cy="119" r="3.2"/>
+    <circle class="m-cpu" cx="90" cy="560" r="3.2"/><circle class="m-cpu" cx="191" cy="553" r="3.2"/><circle class="m-cpu" cx="292" cy="553" r="3.2"/><circle class="m-cpu" cx="393" cy="511" r="3.2"/><circle class="m-cpu" cx="494" cy="505" r="3.2"/><circle class="m-cpu" cx="596" cy="424" r="3.2"/><circle class="m-cpu" cx="697" cy="388" r="3.2"/><circle class="m-cpu" cx="798" cy="293" r="3.2"/><circle class="m-cpu" cx="899" cy="293" r="3.2"/><circle class="m-cpu" cx="1000" cy="278" r="3.2"/>
+  </g>
+
+  <!-- Legend (lower-right, in the empty region above the CPU line) -->
+  <rect class="leg-box" x="712" y="430" width="278" height="120" rx="6"/>
+  <g>
+    <line class="ln nv"  x1="728" y1="454" x2="760" y2="454"/><circle class="m-nv"  cx="744" cy="454" r="3.2"/>
+    <text class="t-leg" x="772" y="458">NVIDIA GeForce GPUs</text>
+    <line class="ln amd" x1="728" y1="480" x2="760" y2="480"/><circle class="m-amd" cx="744" cy="480" r="3.2"/>
+    <text class="t-leg" x="772" y="484">AMD Radeon GPUs</text>
+    <line class="ln phi" x1="728" y1="506" x2="760" y2="506" stroke-dasharray="7 5"/><circle class="m-phi" cx="744" cy="506" r="3.2"/>
+    <text class="t-leg" x="772" y="510">Intel Xeon Phi</text>
+    <line class="ln cpu" x1="728" y1="532" x2="760" y2="532"/><circle class="m-cpu" cx="744" cy="532" r="3.2"/>
+    <text class="t-leg" x="772" y="536">Intel Xeon CPUs</text>
+  </g>
+
+  <text class="t-src" x="90" y="640" text-anchor="start">Recreated after Karl Rupp — CPU/GPU/MIC peak-performance data · karlrupp.net · CPU figures are per socket, higher is better</text>
+</svg>
