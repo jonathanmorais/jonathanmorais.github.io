@@ -207,4 +207,4 @@ The objective was never sixty clusters. It was a programmable physical substrate
 
 ---
 
-*Next, in **Part 2**: what happens when the Digital Twin platform's worker pools carry GPUs — model serving, GPU scheduling, model distribution over Ceph, and metering it all as Token-as-a-Service. Questions or war stories about running bare metal at scale? [Get in touch](mailto:jonathan.m.lucena@gmail.com).*
+*Next, in **[Part 2]({{ '/blog/from-gpus-to-tokens-inference-as-a-service/' | relative_url }})**: what happens when the Digital Twin platform's worker pools carry GPUs — model serving, GPU scheduling, model distribution over Ceph, and metering it all as Token-as-a-Service. Questions or war stories about running bare metal at scale? [Get in touch](mailto:jonathan.m.lucena@gmail.com).*

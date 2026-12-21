@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 440" role="img" aria-label="The Token-as-a-Service metering path, left to right. An inference request from a tenant enters the gateway, which authenticates the tenant, checks quota, forwards the request to the model and counts input and output tokens; the model's response returns to the tenant along the hot path. For each request the gateway emits a metering event, carrying tenant, model, input and output token counts and GPU milliseconds, onto a stream off the critical path. A lightweight aggregator rolls those events up and lands them in ClickHouse, which backs both per-tenant usage and cost dashboards and the billing and quota system that feeds quota limits back to the gateway. The hot request path never blocks on the billing path.">
+  <style>
+    :root { color-scheme: light dark; }
+    svg { --bg: #f6f7f5; --surface: #ffffff; --fg: #1d2421; --muted: #5d6863; --line: #c9d0cc;
+          --region: #eceff0; --accent: #0f7a6c; --accent-soft: #d8eeea;
+          --font-body: system-ui, -apple-system, "Segoe UI", sans-serif;
+          --font-mono: ui-monospace, "SFMono-Regular", Menlo, monospace; }
+    @media (prefers-color-scheme: dark) {
+      svg { --bg: #141917; --surface: #1c2320; --fg: #e3e9e6; --muted: #9aa6a0; --line: #3a4541;
+            --region: #19201d; --accent: #4cc3b1; --accent-soft: #173a35; } }
+    .canvas { fill: var(--bg); }
+    .box { fill: var(--surface); stroke: var(--fg); stroke-width: 1.2; }
+    .box-accent { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 1.6; }
+    .region { fill: var(--region); stroke: var(--muted); stroke-width: 1; stroke-dasharray: 5 4; }
+    .t-title { font: 600 14px var(--font-body); fill: var(--fg); }
+    .t-sub { font: 400 11px var(--font-mono); fill: var(--muted); }
+    .t-region { font: 500 11px var(--font-mono); fill: var(--muted); letter-spacing: .08em; text-transform: uppercase; }
+    .t-edge { font: 500 11px var(--font-mono); fill: var(--fg); }
+    .t-edge-accent { font: 500 11px var(--font-mono); fill: var(--accent); }
+    .e-hot { stroke: var(--fg); stroke-width: 1.8; fill: none; }
+    .e-async { stroke: var(--muted); stroke-width: 1.5; stroke-dasharray: 5 4; fill: none; }
+  </style>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--fg)"/></marker>
+    <marker id="arr-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker>
+  </defs>
+
+  <rect class="canvas" x="0" y="0" width="1200" height="440"/>
+
+  <!-- HOT PATH band -->
+  <rect class="region" x="36" y="40" width="1128" height="150" rx="8"/>
+  <text class="t-region" x="54" y="62" text-anchor="start">Hot path — never blocks on billing</text>
+
+  <!-- tenant -->
+  <rect class="box" x="60" y="78" width="150" height="86" rx="6"/>
+  <text class="t-title" x="135" y="116" text-anchor="middle">Tenant</text>
+  <text class="t-sub" x="135" y="138" text-anchor="middle">facility request</text>
+
+  <path class="e-hot" d="M210 112 L300 112" marker-end="url(#arr)"/>
+  <text class="t-edge" x="255" y="104" text-anchor="middle">prompt ▶</text>
+  <path class="e-hot" d="M300 142 L210 142" marker-end="url(#arr)"/>
+  <text class="t-edge" x="255" y="160" text-anchor="middle">◀ tokens</text>
+
+  <!-- gateway -->
+  <rect class="box-accent" x="300" y="70" width="230" height="100" rx="6"/>
+  <text class="t-title" x="415" y="104" text-anchor="middle">Gateway</text>
+  <text class="t-sub" x="415" y="126" text-anchor="middle">auth · quota check</text>
+  <text class="t-sub" x="415" y="144" text-anchor="middle">forward · count tokens</text>
+
+  <path class="e-hot" d="M530 112 L620 112" marker-end="url(#arr)"/>
+  <path class="e-hot" d="M620 142 L530 142" marker-end="url(#arr)"/>
+
+  <!-- model -->
+  <rect class="box" x="620" y="78" width="150" height="86" rx="6"/>
+  <text class="t-title" x="695" y="116" text-anchor="middle">Model</text>
+  <text class="t-sub" x="695" y="138" text-anchor="middle">vLLM / Triton</text>
+
+  <!-- metering tap down -->
+  <path class="e-async" d="M415 170 L415 232" marker-end="url(#arr-m)"/>
+  <text class="t-edge-accent" x="432" y="204" text-anchor="start">metering event ▼</text>
+
+  <!-- BILLING PATH band -->
+  <rect class="region" x="36" y="236" width="1128" height="168" rx="8"/>
+  <text class="t-region" x="54" y="258" text-anchor="start">Billing path — asynchronous, durable</text>
+
+  <!-- event -->
+  <rect class="box" x="300" y="274" width="230" height="100" rx="6"/>
+  <text class="t-title" x="415" y="304" text-anchor="middle">Metering event</text>
+  <text class="t-sub" x="415" y="326" text-anchor="middle">tenant · model</text>
+  <text class="t-sub" x="415" y="344" text-anchor="middle">in/out tokens · gpu_ms</text>
+
+  <path class="e-async" d="M530 324 L610 324" marker-end="url(#arr-m)"/>
+  <text class="t-edge" x="570" y="316" text-anchor="middle">stream ▶</text>
+
+  <!-- aggregator -->
+  <rect class="box" x="610" y="274" width="180" height="100" rx="6"/>
+  <text class="t-title" x="700" y="312" text-anchor="middle">Aggregator</text>
+  <text class="t-sub" x="700" y="334" text-anchor="middle">roll-up · dedupe</text>
+
+  <path class="e-async" d="M790 324 L870 324" marker-end="url(#arr-m)"/>
+
+  <!-- clickhouse -->
+  <rect class="box-accent" x="870" y="274" width="230" height="100" rx="6"/>
+  <text class="t-title" x="985" y="312" text-anchor="middle">ClickHouse</text>
+  <text class="t-sub" x="985" y="334" text-anchor="middle">usage dashboards</text>
+  <text class="t-sub" x="985" y="352" text-anchor="middle">billing &amp; quota system</text>
+
+  <!-- quota feedback to gateway -->
+  <path class="e-async" d="M985 274 C985 210, 415 210, 415 70" marker-end="url(#arr-m)"/>
+  <text class="t-edge-accent" x="700" y="200" text-anchor="middle">◀ quota limits fed back to gateway</text>
+</svg>

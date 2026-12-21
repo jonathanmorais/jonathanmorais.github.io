@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" role="img" aria-label="Two ways to allocate one physical GPU, side by side. On the left, the default whole-card allocation: a pod that asks for one GPU is handed the entire card but uses only a small fraction of its memory and cores, leaving most of the accelerator stranded — idle but still billed. On the right, HAMi software vGPU: four pods share the same physical card, each given a hard GPU-memory cap and a compute-core limit enforced in software by a CUDA-interception library, so the card does far more useful work and a container that overruns its limit OOMs only inside its own slice. The footer notes that HAMi recovers capacity you already own on any GPU without special hardware, and that a slice can be backed by hardware MIG where strict fault isolation is required.">
+  <style>
+    :root { color-scheme: light dark; }
+    svg { --bg: #f6f7f5; --surface: #ffffff; --fg: #1d2421; --muted: #5d6863; --line: #c9d0cc;
+          --region: #eceff0; --accent: #0f7a6c; --accent-soft: #d8eeea;
+          --warn: #b4701a; --warn-soft: #f3e4d0;
+          --font-body: system-ui, -apple-system, "Segoe UI", sans-serif;
+          --font-mono: ui-monospace, "SFMono-Regular", Menlo, monospace; }
+    @media (prefers-color-scheme: dark) {
+      svg { --bg: #141917; --surface: #1c2320; --fg: #e3e9e6; --muted: #9aa6a0; --line: #3a4541;
+            --region: #19201d; --accent: #4cc3b1; --accent-soft: #173a35;
+            --warn: #e0a86a; --warn-soft: #3a2c17; } }
+    .canvas { fill: var(--bg); }
+    .card { fill: var(--region); stroke: var(--fg); stroke-width: 1.4; }
+    .pod { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 1.4; }
+    .stranded { fill: url(#hatch); stroke: var(--muted); stroke-width: 1.2; stroke-dasharray: 5 4; }
+    .region { fill: none; stroke: var(--muted); stroke-width: 1; stroke-dasharray: 5 4; }
+    .t-head { font: 600 17px var(--font-body); fill: var(--fg); }
+    .t-title { font: 600 14px var(--font-body); fill: var(--fg); }
+    .t-sub { font: 400 12px var(--font-mono); fill: var(--muted); }
+    .t-slice { font: 500 12px var(--font-mono); fill: var(--fg); }
+    .t-strand { font: 500 12px var(--font-mono); fill: var(--muted); }
+    .t-tag { font: 600 11px var(--font-mono); letter-spacing: .06em; text-transform: uppercase; }
+    .tag-good { fill: var(--accent); }
+    .tag-warn { fill: var(--warn); }
+  </style>
+  <defs>
+    <pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="var(--warn-soft)"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="var(--warn)" stroke-width="1.2" opacity="0.5"/>
+    </pattern>
+  </defs>
+
+  <rect class="canvas" x="0" y="0" width="1200" height="560"/>
+
+  <!-- ===== LEFT: whole-card default ===== -->
+  <text class="t-head" x="300" y="52" text-anchor="middle">Whole-card allocation — the default</text>
+  <text class="t-tag tag-warn" x="300" y="74" text-anchor="middle">ask for 1 GPU, get the whole card</text>
+
+  <rect class="region" x="70" y="92" width="460" height="300" rx="10"/>
+  <text class="t-sub" x="300" y="116" text-anchor="middle">one physical GPU</text>
+
+  <rect class="card" x="100" y="132" width="400" height="224" rx="8"/>
+  <rect class="pod" x="118" y="150" width="364" height="56" rx="5"/>
+  <text class="t-slice" x="300" y="174" text-anchor="middle">one pod · ~4 GB used · ~10% cores</text>
+  <text class="t-sub" x="300" y="192" text-anchor="middle" style="font-size:10px">the only workload on the card</text>
+  <rect class="stranded" x="118" y="214" width="364" height="126" rx="5"/>
+  <text class="t-strand" x="300" y="272" text-anchor="middle">stranded capacity</text>
+  <text class="t-strand" x="300" y="292" text-anchor="middle">idle — but still billed</text>
+
+  <text class="t-sub" x="300" y="384" text-anchor="middle">one model holds an accelerator it barely uses;</text>
+  <text class="t-sub" x="300" y="404" text-anchor="middle">buying more hardware doesn't change this shape.</text>
+
+  <!-- divider -->
+  <line x1="600" y1="40" x2="600" y2="500" stroke="var(--line)" stroke-width="1.2" stroke-dasharray="3 5"/>
+
+  <!-- ===== RIGHT: HAMi ===== -->
+  <text class="t-head" x="900" y="52" text-anchor="middle">HAMi — software vGPU</text>
+  <text class="t-tag tag-good" x="900" y="74" text-anchor="middle">many pods per card · memory + core capped</text>
+
+  <rect class="region" x="670" y="92" width="460" height="300" rx="10"/>
+  <text class="t-sub" x="900" y="116" text-anchor="middle">one physical GPU · sliced in software</text>
+
+  <rect class="card" x="700" y="132" width="400" height="224" rx="8"/>
+  <rect class="pod" x="716" y="148" width="182" height="96" rx="5"/>
+  <text class="t-slice" x="807" y="190" text-anchor="middle">pod A</text>
+  <text class="t-sub" x="807" y="208" text-anchor="middle" style="font-size:10px">4 GB · 25%</text>
+  <rect class="pod" x="902" y="148" width="182" height="96" rx="5"/>
+  <text class="t-slice" x="993" y="190" text-anchor="middle">pod B</text>
+  <text class="t-sub" x="993" y="208" text-anchor="middle" style="font-size:10px">6 GB · 25%</text>
+  <rect class="pod" x="716" y="244" width="182" height="96" rx="5"/>
+  <text class="t-slice" x="807" y="286" text-anchor="middle">pod C</text>
+  <text class="t-sub" x="807" y="304" text-anchor="middle" style="font-size:10px">4 GB · 25%</text>
+  <rect class="pod" x="902" y="244" width="182" height="96" rx="5"/>
+  <text class="t-slice" x="993" y="286" text-anchor="middle">pod D</text>
+  <text class="t-sub" x="993" y="304" text-anchor="middle" style="font-size:10px">2 GB · 15%</text>
+
+  <text class="t-sub" x="900" y="384" text-anchor="middle">per-container memory cap, enforced in software;</text>
+  <text class="t-sub" x="900" y="404" text-anchor="middle">a container that overruns OOMs only in its own slice.</text>
+
+  <!-- footer -->
+  <text class="t-sub" x="600" y="462" text-anchor="middle" style="font-size:12.5px">Same silicon, several times the useful work — recover capacity you already own, on any GPU, no special hardware.</text>
+  <text class="t-sub" x="600" y="484" text-anchor="middle" style="font-size:12.5px">Need hardware fault isolation too? Back a HAMi slice with MIG on the nodes that support it.</text>
+</svg>
