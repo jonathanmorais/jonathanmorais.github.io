@@ -165,7 +165,7 @@ Part 1's objective was a programmable substrate that keeps producing isolated cl
 
 ---
 
-*Questions, corrections, or war stories about running GPUs and inference on bare metal at scale? [Get in touch](mailto:jonathan.m.lucena@gmail.com).*
+*Questions, corrections, or war stories about running GPUs and inference on bare metal at scale? [Get in touch]({{ '/blog/' | relative_url }}).*
 
 ## References
 

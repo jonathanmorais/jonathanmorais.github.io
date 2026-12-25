@@ -10,8 +10,9 @@ baseurl: ""
 
 footer_links:
   - { name: Contact, url: "mailto:jonathan.m.lucena@gmail.com" }
-  - { name: LinkedIn, url: "https://www.linkedin.com/in/jonathan-morais-Lucen Labsa/", external: true }
+  - { name: LinkedIn, url: "https://www.linkedin.com/in/jonathan-morais-lucena/", external: true }
   - { name: GitHub, url: "https://github.com/jonathanmorais", external: true }
+  - { name: X, url: "https://x.com/jonorz", external: true }
 
 permalink: /blog/:title/
 markdown: kramdown
