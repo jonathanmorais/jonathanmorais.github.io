@@ -147,4 +147,4 @@ Cell-based architecture promises that a failure in one cell stays in that cell. 
 
 ---
 
-*Want the rigorous version? The full survey — search methodology, every table, and the complete bibliography — is on Zenodo: [Cell-Based Architectures and Their Observability: A Survey](https://doi.org/10.5281/zenodo.24697531). Questions or war stories about running cells? I'd love to hear them — [get in touch](mailto:jonathan.m.lucena@gmail.com).*
+*Want the rigorous version? The full survey — search methodology, every table, and the complete bibliography — is on Zenodo: [Cell-Based Architectures and Their Observability: A Survey](https://doi.org/10.5281/zenodo.24697531). Questions or war stories about running cells? I'd love to hear them — [get in touch]({{ '/blog/' | relative_url }}).*
