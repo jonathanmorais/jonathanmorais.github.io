@@ -4,10 +4,10 @@ title: "From GPUs to Tokens: Serving Models and Metering Inference as Token-as-a
 
 description: A field report on the inference layer of a bare-metal platform — slicing scarce GPUs in software with HAMi, autoscaling and consolidating nodes with Karpenter, serving models with vLLM and KServe, distributing fat model weights over Ceph, and metering it all as Token-as-a-Service.
 image:
-  path: /assets/og-gpus-to-tokens.png
+  path: /assets/og-part2-gpu-server.png
   width: 1200
   height: 630
-  alt: "From GPUs to Tokens — Lucen Labs blog"
+  alt: "From GPUs to Tokens — a GPU server with a chart of GPU vs CPU peak compute"
 ---
 
 *This is **Part 2** of a series on running a bare-metal Kubernetes platform at scale. [Part 1]({{ '/blog/from-bare-metal-to-programmable-infrastructure/' | relative_url }}) built the programmable physical substrate — a Dell PowerEdge fleet driven over Redfish, Kamaji-hosted control planes, worker lifecycles managed by Cluster API and Metal3, and Ceph underneath it all. This part is about what rides on the GPU pool: serving models to the Digital Twin platform, scheduling scarce accelerators, distributing fat model weights over Ceph, and metering the whole thing as Token-as-a-Service. As before, every number comes from a representative build — treat them as illustrative engineering assumptions, not measured benchmarks or an SLA.*
